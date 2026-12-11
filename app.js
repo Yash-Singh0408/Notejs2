@@ -18,7 +18,7 @@ const PORT = 8000 || process.env.PORT;
 connectDB();
 
 app.use(session({
-    secret:'keyboard cat',
+    secret: process.env.SESSION_SECRET || 'fallback-secret-for-development-only',
     resave:false,
     saveUninitialized:true,
     store: MongoStore.create({
